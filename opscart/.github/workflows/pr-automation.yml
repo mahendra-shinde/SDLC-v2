@@ -1,0 +1,56 @@
+name: PR Automation
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  apply-labels:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Label PR by changed files
+        uses: actions/labeler@v5
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+  assign-reviewers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Auto-assign reviewers
+        uses: kentaro-m/auto-assign-action@v2.0.0
+        with:
+          configuration-path: .github/auto_assign.yml
+
+  pr-summary-comment:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build PR summary comment
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const body = [
+              "### OpsCart PR Automation Summary",
+              "",
+              `- PR: #${pr.number} ${pr.title}`,
+              `- Author: @${pr.user.login}`,
+              `- Base: ${pr.base.ref}`,
+              `- Head: ${pr.head.ref}`,
+              "",
+              "Next steps:",
+              "1. Ensure `mvn -B clean verify` passes.",
+              "2. Confirm H2-backed tests cover new behavior.",
+              "3. Resolve all review comments before merge."
+            ].join("\n");
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: pr.number,
+              body
+            });

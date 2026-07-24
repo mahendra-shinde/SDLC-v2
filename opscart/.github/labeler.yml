@@ -1,0 +1,17 @@
+feature:
+  - changed-files:
+      - any-glob-to-any-file: 'src/main/java/**'
+
+tests:
+  - changed-files:
+      - any-glob-to-any-file: 'src/test/java/**'
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: '**/*.md'
+
+infrastructure:
+  - changed-files:
+      - any-glob-to-any-file: '.github/workflows/**'
+      - any-glob-to-any-file: 'Dockerfile'
+      - any-glob-to-any-file: 'pom.xml'

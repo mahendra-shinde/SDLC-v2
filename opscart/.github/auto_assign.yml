@@ -1,0 +1,9 @@
+addReviewers: true
+numberOfReviewers: 2
+reviewers:
+  - reviewer-one
+  - reviewer-two
+  - reviewer-three
+skipKeywords:
+  - "[WIP]"
+  - "draft"

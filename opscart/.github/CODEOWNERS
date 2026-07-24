@@ -1,0 +1,5 @@
+* @your-org/platform-team
+src/main/java/com/example/opscart/controller/ @your-org/backend-team
+src/main/java/com/example/opscart/service/ @your-org/backend-team
+src/test/java/com/example/opscart/ @your-org/qa-team
+.github/workflows/ @your-org/devops-team
